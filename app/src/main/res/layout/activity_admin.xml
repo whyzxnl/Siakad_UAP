@@ -1,0 +1,898 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_screen">
+
+    <!-- HEADER — sama seperti mahasiswa (background_color = gradient biru) -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:background="@drawable/background_color"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_alignParentEnd="true"
+            android:src="@drawable/ic_person"
+            app:tint="#FFFFFF"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Panel Admin"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"/>
+
+        <TextView
+            android:id="@+id/tv_admin_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Administrator SIAKAD"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginTop="28dp"/>
+
+        <TextView
+            android:id="@+id/tv_admin_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Kelola data mahasiswa, nilai, dan jadwal"
+            android:textColor="#E3F2FD"
+            android:textSize="12sp"
+            android:layout_marginTop="60dp"/>
+    </RelativeLayout>
+
+    <!-- TAB NAVIGATION — kartu melayang di atas header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:layout_marginTop="-20dp">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_tab_students"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="#009688">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="👤 Mhs"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"/>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_tab_grades"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/bg_card">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="📝 Nilai"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"/>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_tab_schedule"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/bg_card">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="🗓️ Jadwal"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"/>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_tab_payments"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/bg_card">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="💳 Kelola"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"/>
+        </androidx.cardview.widget.CardView>
+    </LinearLayout>
+
+    <!-- KONTEN SCROLLABLE -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ===================== TAB 1: MAHASISWA ===================== -->
+            <LinearLayout
+                android:id="@+id/layout_tab_students"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <!-- DAFTAR MAHASISWA -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="12dp">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="📋 Daftar Mahasiswa"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp"
+                                android:textStyle="bold"/>
+                            <Button
+                                android:id="@+id/btn_refresh_students"
+                                android:layout_width="wrap_content"
+                                android:layout_height="34dp"
+                                android:text="↻ Refresh"
+                                android:textSize="11sp"
+                                android:backgroundTint="#009688"
+                                android:textColor="#FFFFFF"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/container_students"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Tekan Refresh untuk memuat data..."
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13sp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- TAMBAH MAHASISWA -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="➕ Tambah Mahasiswa Baru"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="14dp"/>
+
+                        <EditText android:id="@+id/et_add_npm"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="NPM *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:inputType="number"/>
+
+                        <EditText android:id="@+id/et_add_nama"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Nama Lengkap *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_add_password"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Password *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:inputType="textPassword"/>
+
+                        <EditText android:id="@+id/et_add_email"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Email Pribadi *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:inputType="textEmailAddress"/>
+
+                        <EditText android:id="@+id/et_add_hp"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Nomor HP" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:inputType="phone"/>
+
+                        <EditText android:id="@+id/et_add_prodi"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Program Studi" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:text="Teknik Informatika"/>
+
+                        <EditText android:id="@+id/et_add_fakultas"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Fakultas" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:text="Fakultas Ilmu Komputer"/>
+
+                        <EditText android:id="@+id/et_add_dosen"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Dosen Pembimbing" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_add_semester"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Semester (1-8)" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="14dp"
+                            android:inputType="number"/>
+
+                        <Button
+                            android:id="@+id/btn_add_student"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:text="Tambah Mahasiswa"
+                            android:backgroundTint="#009688"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:background="@drawable/rounded_button"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- HAPUS MAHASISWA -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🗑️ Hapus Mahasiswa"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="14dp"/>
+
+                        <EditText android:id="@+id/et_delete_npm"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="NPM yang akan dihapus" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="14dp"
+                            android:inputType="number"/>
+
+                        <Button
+                            android:id="@+id/btn_delete_student"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:text="Hapus Mahasiswa"
+                            android:backgroundTint="#F44336"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:background="@drawable/rounded_button"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+
+            <!-- ===================== TAB 2: NILAI ===================== -->
+            <LinearLayout
+                android:id="@+id/layout_tab_grades"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- HASIL NILAI YANG SUDAH DIINPUT -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="12dp">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="📊 Riwayat Nilai Diinput"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold"/>
+                            <Button
+                                android:id="@+id/btn_refresh_grades"
+                                android:layout_width="wrap_content"
+                                android:layout_height="34dp"
+                                android:text="↻ Cari"
+                                android:textSize="11sp"
+                                android:backgroundTint="#FF9800"
+                                android:textColor="#FFFFFF"/>
+                        </LinearLayout>
+
+                        <EditText android:id="@+id/et_search_grade_npm"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Cari nilai by NPM..." android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:inputType="number"/>
+
+                        <LinearLayout
+                            android:id="@+id/container_grades"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Masukkan NPM lalu tekan Cari"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13sp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- INPUT NILAI BARU -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📝 Input Nilai Mahasiswa"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="14dp"/>
+
+                        <EditText android:id="@+id/et_grade_npm"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="NPM Mahasiswa *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:inputType="number"/>
+
+                        <EditText android:id="@+id/et_grade_matkul"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Mata Kuliah *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_grade_sks"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="SKS (contoh: 3)" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:inputType="number"/>
+
+                        <EditText android:id="@+id/et_grade_nilai"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Nilai (A / B+ / B / C+ / C / D / E) *"
+                            android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_grade_semester"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Semester" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="14dp"
+                            android:inputType="number"/>
+
+                        <Button
+                            android:id="@+id/btn_add_grade"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:text="Simpan Nilai"
+                            android:backgroundTint="#FF9800"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:background="@drawable/rounded_button"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- ===================== TAB 3: JADWAL ===================== -->
+            <LinearLayout
+                android:id="@+id/layout_tab_schedule"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- TAMPIL JADWAL -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="12dp">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="🗓️ Jadwal Tersimpan"
+                                android:textColor="@color/text_primary"
+                                android:textSize="15sp"
+                                android:textStyle="bold"/>
+                            <Button
+                                android:id="@+id/btn_refresh_schedule"
+                                android:layout_width="wrap_content"
+                                android:layout_height="34dp"
+                                android:text="↻ Cari"
+                                android:textSize="11sp"
+                                android:backgroundTint="#2196F3"
+                                android:textColor="#FFFFFF"/>
+                        </LinearLayout>
+
+                        <EditText android:id="@+id/et_search_sched_npm"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Cari jadwal by NPM..." android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:inputType="number"/>
+
+                        <LinearLayout
+                            android:id="@+id/container_schedule"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Masukkan NPM lalu tekan Cari"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13sp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- TAMBAH JADWAL BARU -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🗓️ Tambah Jadwal Kuliah"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="14dp"/>
+
+                        <EditText android:id="@+id/et_sched_npm"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="NPM Mahasiswa *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"
+                            android:inputType="number"/>
+
+                        <EditText android:id="@+id/et_sched_matkul"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Mata Kuliah *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_sched_hari"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Hari (Senin, Selasa, ...) *"
+                            android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_sched_waktu"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Waktu (08:00 - 10:00) *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_sched_ruangan"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Ruangan (misal: Lab Komputer 1)"
+                            android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_sched_semester"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Semester" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="14dp"
+                            android:inputType="number"/>
+
+                        <Button
+                            android:id="@+id/btn_add_schedule"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:text="Tambah Jadwal"
+                            android:backgroundTint="#2196F3"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:background="@drawable/rounded_button"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <!-- ===================== TAB 4: KELOLA UKT & KONTEN ===================== -->
+            <LinearLayout
+                android:id="@+id/layout_tab_payments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- KELOLA PEMBAYARAN UKT -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="💳 Kelola Pembayaran UKT"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="12dp"/>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="10dp">
+                            <EditText android:id="@+id/et_search_pay_npm"
+                                android:layout_width="0dp" android:layout_height="50dp"
+                                android:layout_weight="1"
+                                android:hint="Cari NPM..." android:textColorHint="#AAAAAA"
+                                android:textColor="@color/text_primary"
+                                android:background="@drawable/rounded_edittext"
+                                android:paddingStart="14dp"
+                                android:inputType="number"/>
+                            <Button android:id="@+id/btn_search_payment"
+                                android:layout_width="wrap_content" android:layout_height="50dp"
+                                android:layout_marginStart="8dp"
+                                android:text="Cari"
+                                android:backgroundTint="#FF9800"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/container_payments"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Masukkan NPM untuk memeriksa status UKT."
+                                android:textColor="@color/text_secondary"
+                                android:textSize="13sp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- FORM TAMBAH DOSEN -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="👨‍🏫 Tambah Dosen Pengampu"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="14dp"/>
+
+                        <EditText android:id="@+id/et_admin_dosen_nidn"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="NIDN Dosen *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_admin_dosen_nama"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Nama Dosen Lengkap *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_admin_dosen_bidang"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Bidang Keahlian / Mata Kuliah *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="14dp"/>
+
+                        <Button android:id="@+id/btn_admin_add_dosen"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:text="Simpan Dosen"
+                            android:backgroundTint="#009688"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:background="@drawable/rounded_button"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- FORM TAMBAH PENGUMUMAN -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📢 Tambah Informasi Kampus"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="14dp"/>
+
+                        <EditText android:id="@+id/et_admin_info_judul"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Judul Informasi *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_admin_info_konten"
+                            android:layout_width="match_parent" android:layout_height="120dp"
+                            android:hint="Konten Informasi *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:padding="14dp" android:layout_marginBottom="10dp"
+                            android:gravity="top"/>
+
+                        <EditText android:id="@+id/et_admin_info_tanggal"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Tanggal (Kosongkan untuk hari ini)" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="14dp"/>
+
+                        <Button android:id="@+id/btn_admin_add_info"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:text="Simpan Informasi"
+                            android:backgroundTint="#FF9800"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:background="@drawable/rounded_button"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- FORM TAMBAH MATERI -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="4dp"
+                    app:cardBackgroundColor="@color/bg_card">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📚 Tambah Materi Kuliah"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:layout_marginBottom="14dp"/>
+
+                        <EditText android:id="@+id/et_admin_materi_judul"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Judul / Deskripsi Materi *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_admin_materi_matkul"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Mata Kuliah *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="10dp"/>
+
+                        <EditText android:id="@+id/et_admin_materi_link"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:hint="Link Download / URL *" android:textColorHint="#AAAAAA"
+                            android:textColor="@color/text_primary"
+                            android:background="@drawable/rounded_edittext"
+                            android:paddingStart="14dp" android:layout_marginBottom="14dp"/>
+
+                        <Button android:id="@+id/btn_admin_add_materi"
+                            android:layout_width="match_parent" android:layout_height="50dp"
+                            android:text="Simpan Materi"
+                            android:backgroundTint="#2196F3"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            android:background="@drawable/rounded_button"/>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- LOGOUT -->
+    <Button
+        android:id="@+id/btn_admin_logout"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Keluar / Logout Admin"
+        android:backgroundTint="#F44336"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:layout_margin="12dp"
+        android:background="@drawable/rounded_button"/>
+
+</LinearLayout>

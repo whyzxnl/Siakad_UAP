@@ -1,0 +1,21 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Latar belakang gradasi utama -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#BADFDB"
+                android:centerColor="#FFA4A4"
+                android:endColor="#D78FEE"
+                android:angle="135"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Efek lembut tambahan (opsional tapi membuat tampilan profesional) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#40FFFFFF"/> <!-- Lapisan putih transparan -->
+        </shape>
+    </item>
+
+</layer-list>
